@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Irene 🎉</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <h1>Happy Birthday, Irene! 🎂</h1>
+      <p class="subtitle">Wishing you a day full of joy, surprises, and cake.</p>
+    </div>
+
+    <div class="countdown" aria-live="polite">
+      <div class="count-col">
+        <span id="days">--</span>
+        <small>Days</small>
+      </div>
+      <div class="count-col">
+        <span id="hours">--</span>
+        <small>Hours</small>
+      </div>
+      <div class="count-col">
+        <span id="minutes">--</span>
+        <small>Minutes</small>
+      </div>
+      <div class="count-col">
+        <span id="seconds">--</span>
+        <small>Seconds</small>
+      </div>
+    </div>
+    <script>
+    function countdown() {
+      const now = new Date();
+      let year = now.getFullYear();
+      const target = new Date(year, 9, 11, 0, 0, 0); // Oct=9 (0-based months)
+      if (target <= now) {
+        target.setFullYear(year + 1);
+      }
+
+      const diff = target - now;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours.toString().padStart(2,"0");
+      document.getElementById("minutes").textContent = minutes.toString().padStart(2,"0");
+      document.getElementById("seconds").textContent = seconds.toString().padStart(2,"0");
+    }
+
+    countdown(); // run immediately
+    setInterval(countdown, 1000); // update every second</script>
+
+    <button id="surpriseBtn" class="btn">Open Surprise 🎁</button>
+
+    <section id="surprise" class="surprise hidden" aria-hidden="true">
+      <h2>To Irene — with love</h2>
+      <p>May your year be filled with new adventures, laughter, and people who appreciate you exactly as you are.</p>
+      <p>Happy Birthday bestieee 🎂💜 I hope your day is as warm as Jungwon’s smile and as comforting as his voice. You deserve all the love today</p>
+      <p class="big-emoji">✨💖🎉</p>
+    </section>
+  </main>
+
+  <canvas id="confetti"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
